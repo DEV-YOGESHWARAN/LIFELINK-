@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LIFELINK - Blood Bank</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  
+    <!-- Navigation -->
+    <div class="container">
+      <div class="left">
+        <h1>LIFE♡LINK</h1>
+        <p class="tagline">Your lifeline to saving lives</p>
+      </div>
+    
+      <div class="right">
+        <a href="donor.html">Register Donor</a>
+        <a href="request.html">Request Blood</a>
+        <a href="inventory.html">View Inventory</a>
+      
+       
+      </div>
+    </div>
+    
+    
+    <script>
+      // Create floating particles
+      document.addEventListener('DOMContentLoaded', () => {
+        const mainContent = document.querySelector('.main-content');
+        for (let i = 0; i < 30; i++) {
+          const particle = document.createElement('div');
+          particle.classList.add('particle');
+          
+          // Random properties
+          const size = Math.random() * 5 + 1;
+          const posX = Math.random() * 100;
+          const posY = Math.random() * 100;
+          const opacity = Math.random() * 0.5 + 0.1;
+          const animationDuration = Math.random() * 20 + 10;
+          
+          particle.style.width = `${size}px`;
+          particle.style.height = `${size}px`;
+          particle.style.left = `${posX}%`;
+          particle.style.top = `${posY}%`;
+          particle.style.opacity = opacity;
+          particle.style.animation = `float ${animationDuration}s infinite ease-in-out`;
+          
+          mainContent.appendChild(particle);
+        }
+      });
+    </script>
+
+  <!-- Firebase Setup and JS -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+    import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDKHycDClWnhmUmOEK7B-L8YMTl5YygZI4",
+      authDomain: "login-form-3050d.firebaseapp.com",
+      projectId: "login-form-3050d",
+      storageBucket: "login-form-3050d.appspot.com",
+      messagingSenderId: "835920780472",
+      appId: "1:835920780472:web:f6a0e384b1b6986acca84d"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    document.getElementById("donorForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        await addDoc(collection(db, "donors"), {
+          name: document.getElementById("donorName").value,
+          age: parseInt(document.getElementById("donorAge").value),
+          bloodType: document.getElementById("donorBlood").value,
+          phone: document.getElementById("donorPhone").value,
+          location: document.getElementById("donorLocation").value,
+          status: "available",
+          createdAt: serverTimestamp()
+        });
+        document.getElementById("donorSuccess").textContent = "Donor registered successfully!";
+        document.getElementById("donorForm").reset();
+      } catch (error) {
+        document.getElementById("donorSuccess").textContent = "Error: " + error.message;
+      }
+    });
+  </script>
+  <script>
+    function validatePhone() {
+      const phoneInput = document.getElementById('donorPhone');
+      phoneInput.value = phoneInput.value.replace(/[^\d]/g, '').slice(0, 10);
+    }
+  </script>
+</body>
+</html>

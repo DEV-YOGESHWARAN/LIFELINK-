@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Blood Inventory | LIFE♡LINK</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400&display=swap">
+  <link rel="stylesheet" href="inventory.css" />
+</head>
+<body>
+  <div class="cyber-container">
+    <header class="cyber-header">
+      <h1 class="cyber-glitch" data-text="BLOOD INVENTORY">LIFELINK DASHBOARD</h1>
+      <div class="cyber-line"></div>
+    </header>
+
+    <div class="inventory-dashboard">
+      <div class="blood-stock">
+        <h2 class="cyber-title">Current Stock Levels</h2>
+        <div class="blood-grid" id="bloodStock">
+          <!-- Blood types will be populated by JavaScript -->
+        </div>
+      </div>
+
+      <div class="recent-activity">
+        <h2 class="cyber-title">Recent Activity</h2>
+        <div class="activity-log" id="activityLog">
+          <!-- Activity will be populated by JavaScript -->
+        </div>
+      </div>
+    </div>
+    <div class="delivery-panel">
+        <h3 class="cyber-title">Request Fulfillment</h3>
+        <div id="pendingRequests" class="request-list">
+          <!-- Pending requests will appear here -->
+        </div>
+      </div>
+
+    <div class="cyber-nav">
+      <a href="index.html" class="cyber-link">Home page</a>
+     <a href="donor.html" class="cyber-link">Donate Blood</a>
+     <a href="request.html" class="cyber-link">Request Blood</a>
+    </div>
+  </div>
+
+  <script type="module" src="inventory.js"></script>
+</body>
+</html>

@@ -1,0 +1,597 @@
+/* Cyberpunk Blood Bank Inventory CSS */
+:root {
+    --neon-red: #ff3860;
+    --neon-blue: #00f0ff;
+    --neon-purple: #9d00ff;
+    --matrix-green: #00ff88;
+    --dark-bg: #0a0a12;
+    --darker-bg: #050508;
+    --cyber-text: #e0e0e8;
+    --cyber-border: #2a2a3a;
+    --cyber-panel: rgba(10, 10, 25, 0.85);
+    --scanline: rgba(255, 56, 96, 0.05);
+  }
+  
+  /* CRT Screen Effect */
+  body {
+    background-color: var(--dark-bg);
+    color: var(--cyber-text);
+    font-family: 'Orbitron', 'Rajdhani', sans-serif;
+    margin: 0;
+    padding: 0;
+    position: relative;
+    overflow-x: hidden;
+    background-image: 
+      radial-gradient(circle at 20% 30%, rgba(255, 56, 96, 0.03) 0%, transparent 25%),
+      radial-gradient(circle at 80% 70%, rgba(0, 240, 255, 0.03) 0%, transparent 25%);
+  }
+  
+  /* Animated Scanlines */
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+      to bottom,
+      transparent 95%,
+      var(--scanline) 95%
+    );
+    background-size: 100% 6px;
+    pointer-events: none;
+    z-index: 1000;
+    animation: scanline 6s linear infinite;
+  }
+  
+  @keyframes scanline {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100%); }
+  }
+  
+  /* Main Container - Holographic Display */
+  .cyber-container {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 2rem;
+    border: 1px solid var(--neon-red);
+    background-color: var(--cyber-panel);
+    box-shadow: 
+      0 0 30px rgba(255, 56, 96, 0.2),
+      inset 0 0 30px rgba(255, 56, 96, 0.1);
+    position: relative;
+    backdrop-filter: blur(8px);
+    overflow: hidden;
+  }
+  
+  /* Glowing Corner Brackets */
+  .cyber-container::before,
+  .cyber-container::after {
+    content: "";
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    border: 2px solid var(--neon-red);
+    animation: pulse 2s infinite alternate;
+    z-index: -1;
+  }
+  
+  .cyber-container::before {
+    top: 10px;
+    left: 10px;
+    border-right: none;
+    border-bottom: none;
+  }
+  
+  .cyber-container::after {
+    bottom: 10px;
+    right: 10px;
+    border-left: none;
+    border-top: none;
+  }
+  
+  @keyframes pulse {
+    0% { opacity: 0.3; box-shadow: 0 0 5px var(--neon-red); }
+    100% { opacity: 1; box-shadow: 0 0 20px var(--neon-red); }
+  }
+  
+  /* Header with Glitch Effect */
+  .cyber-header {
+    text-align: center;
+    margin-bottom: 2rem;
+    position: relative;
+  }
+  
+  .cyber-glitch {
+    position: relative;
+    font-size: 3rem;
+    color: var(--neon-red);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    text-shadow: 
+      0 0 10px var(--neon-red),
+      0 0 20px rgba(255, 56, 96, 0.5);
+    animation: glitch-anim 5s infinite;
+  }
+  
+  @keyframes glitch-anim {
+    0% { transform: translate(0); }
+    20% { transform: translate(-3px, 3px); }
+    40% { transform: translate(-3px, -3px); }
+    60% { transform: translate(3px, 3px); }
+    80% { transform: translate(3px, -3px); }
+    100% { transform: translate(0); }
+  }
+  
+  /* Animated Divider Line */
+  .cyber-line {
+    height: 2px;
+    background: linear-gradient(90deg, 
+      transparent, 
+      var(--neon-red), 
+      var(--neon-blue),
+      transparent);
+    margin: 1rem auto;
+    width: 80%;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .cyber-line::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, 
+      transparent, 
+      rgba(255, 56, 96, 0.5), 
+      rgba(0, 240, 255, 0.5),
+      transparent);
+    animation: line-scan 3s linear infinite;
+  }
+  
+  @keyframes line-scan {
+    100% { left: 100%; }
+  }
+  
+  /* Dashboard Grid Layout */
+  .inventory-dashboard {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+  
+  /* Blood Stock Panel */
+  .blood-stock {
+    border: 1px solid var(--cyber-border);
+    padding: 1.5rem;
+    background: rgba(20, 20, 40, 0.5);
+    box-shadow: 
+      inset 0 0 20px rgba(0, 240, 255, 0.1),
+      0 0 20px rgba(0, 240, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .blood-stock::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+      linear-gradient(45deg, 
+        transparent 48%, 
+        var(--neon-blue) 49%, 
+        var(--neon-blue) 51%, 
+        transparent 52%);
+    background-size: 10px 10px;
+    opacity: 0.1;
+    pointer-events: none;
+  }
+  
+  /* Blood Type Grid */
+  .blood-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+  }
+  
+  .blood-type {
+    border: 1px solid var(--cyber-border);
+    padding: 1rem;
+    text-align: center;
+    background: rgba(30, 30, 50, 0.5);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .blood-type:hover {
+    transform: translateY(-5px) scale(1.03);
+    box-shadow: 0 10px 20px rgba(255, 56, 96, 0.3);
+    border-color: var(--neon-red);
+  }
+  
+  .blood-type::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+      to bottom right,
+      transparent 45%,
+      rgba(255, 56, 96, 0.1) 50%,
+      transparent 55%
+    );
+    transform: rotate(45deg);
+    animation: blood-shine 3s linear infinite;
+  }
+  
+  @keyframes blood-shine {
+    0% { transform: translateX(-100%) rotate(45deg); }
+    100% { transform: translateX(100%) rotate(45deg); }
+  }
+  
+  .blood-type h3 {
+    color: var(--neon-red);
+    margin-top: 0;
+    position: relative;
+    z-index: 1;
+    text-shadow: 0 0 5px var(--neon-red);
+  }
+  
+  .blood-quantity {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: var(--matrix-green);
+    margin: 0.5rem 0;
+    position: relative;
+    z-index: 1;
+    text-shadow: 0 0 10px var(--matrix-green);
+    animation: pulse-opacity 2s infinite alternate;
+  }
+  
+  @keyframes pulse-opacity {
+    0% { opacity: 0.8; }
+    100% { opacity: 1; }
+  }
+  
+  .blood-status {
+    font-size: 0.9rem;
+    position: relative;
+    z-index: 1;
+  }
+  
+  /* Activity Log Panel */
+  .recent-activity {
+    border: 1px solid var(--cyber-border);
+    padding: 1.5rem;
+    background: rgba(20, 20, 40, 0.5);
+    box-shadow: 
+      inset 0 0 20px rgba(157, 0, 255, 0.1),
+      0 0 20px rgba(157, 0, 255, 0.1);
+  }
+  
+  .activity-log {
+    max-height: 400px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--neon-purple) var(--darker-bg);
+  }
+  
+  .activity-log::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  .activity-log::-webkit-scrollbar-track {
+    background: var(--darker-bg);
+  }
+  
+  .activity-log::-webkit-scrollbar-thumb {
+    background-color: var(--neon-purple);
+    border-radius: 3px;
+  }
+  
+  .activity-item {
+    padding: 1rem;
+    margin-bottom: 0.8rem;
+    background: rgba(30, 30, 50, 0.5);
+    border-left: 3px solid var(--neon-purple);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .activity-item:hover {
+    transform: translateX(5px);
+    background: rgba(40, 40, 60, 0.7);
+    box-shadow: 0 0 15px rgba(157, 0, 255, 0.3);
+  }
+  
+  .activity-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 3px;
+    height: 100%;
+    background: var(--neon-purple);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  
+  .activity-item:hover::before {
+    opacity: 1;
+  }
+  
+  .activity-date {
+    color: var(--neon-blue);
+    font-size: 0.8rem;
+    margin-bottom: 0.3rem;
+  }
+  
+  .activity-desc {
+    margin: 0.3rem 0;
+    font-weight: 500;
+  }
+  
+  .activity-hospital {
+    color: var(--matrix-green);
+    font-size: 0.9rem;
+  }
+  
+  /* Navigation Panel */
+  .cyber-nav {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--cyber-border);
+    position: relative;
+  }
+  
+  .cyber-nav::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, 
+      transparent, 
+      var(--neon-blue),
+      var(--neon-purple),
+      transparent);
+  }
+  
+  .cyber-link {
+    color: var(--neon-purple);
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    position: relative;
+    padding: 0.5rem 1rem;
+    transition: all 0.3s ease;
+  }
+  
+  .cyber-link:hover {
+    color: var(--neon-blue);
+    text-shadow: 0 0 10px var(--neon-blue);
+  }
+  
+  .cyber-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: var(--neon-blue);
+    transition: all 0.3s ease;
+  }
+  
+  .cyber-link:hover::after {
+    left: 0;
+    width: 100%;
+  }
+  
+  /* Responsive Design */
+  @media (max-width: 768px) {
+    .inventory-dashboard {
+      grid-template-columns: 1fr;
+    }
+    
+    .blood-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .cyber-glitch {
+      font-size: 2rem;
+    }
+    
+    .cyber-nav {
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+  }
+  
+  /* Critical Stock Animation */
+  @keyframes critical-pulse {
+    0% { box-shadow: 0 0 5px var(--neon-red); }
+    50% { box-shadow: 0 0 20px var(--neon-red); }
+    100% { box-shadow: 0 0 5px var(--neon-red); }
+  }
+  
+  .critical-stock {
+    animation: critical-pulse 1.5s infinite;
+    border-color: var(--neon-red) !important;
+  }
+  /* Add these to your existing CSS */
+
+/* Inventory Stats Header */
+.inventory-stats {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    background: rgba(255, 56, 96, 0.1);
+    border-left: 3px solid var(--neon-red);
+}
+
+.stat-total {
+    color: var(--neon-blue);
+}
+
+.stat-critical {
+    color: var(--neon-red);
+}
+
+/* Blood Level Indicators */
+.blood-bar {
+    width: 100%;
+    height: 6px;
+    background: var(--darker-bg);
+    margin-top: 0.5rem;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.blood-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--neon-red), var(--neon-purple));
+    transition: width 0.5s ease;
+}
+
+/* Stock Status Classes */
+.critical-stock {
+    animation: critical-pulse 1.5s infinite;
+    border-color: var(--neon-red) !important;
+}
+
+.low-stock {
+    border-color: var(--matrix-green) !important;
+}
+
+@keyframes critical-pulse {
+    0% { box-shadow: 0 0 5px var(--neon-red); }
+    50% { box-shadow: 0 0 20px var(--neon-red); }
+    100% { box-shadow: 0 0 5px var(--neon-red); }
+}
+
+/* Activity Item Enhancements */
+.activity-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+}
+
+.activity-blood {
+    color: var(--neon-red);
+    font-weight: bold;
+}
+
+.activity-footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.activity-status {
+    padding: 0.2rem 0.5rem;
+    border-radius: 3px;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+}
+
+.activity-status.pending {
+    background: rgba(255, 165, 0, 0.2);
+    color: orange;
+}
+
+.activity-status.completed {
+    background: rgba(0, 255, 0, 0.2);
+    color: var(--matrix-green);
+}
+
+/* Real-time Update Animation */
+@keyframes highlight-update {
+    0% { background-color: rgba(0, 240, 255, 0.1); }
+    100% { background-color: transparent; }
+}
+
+.updated-item {
+    animation: highlight-update 1.5s ease;
+}
+/* Delivery Panel */
+.delivery-panel {
+    border: 1px solid var(--neon-purple);
+    padding: 1.5rem;
+    margin-top: 2rem;
+    background: rgba(30, 30, 50, 0.7);
+  }
+  
+  .request-list {
+    display: grid;
+    gap: 1rem;
+  }
+  
+  .request-card {
+    padding: 1rem;
+    border: 1px solid var(--cyber-border);
+    background: rgba(40, 40, 60, 0.5);
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr auto;
+    align-items: center;
+  }
+  
+  .request-info {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .request-actions {
+    display: flex;
+    gap: 0.5rem;
+  }
+  
+  .deliver-btn {
+    background: transparent;
+    border: 1px solid var(--matrix-green);
+    color: var(--matrix-green);
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  
+  .deliver-btn:hover {
+    background: rgba(0, 255, 136, 0.1);
+    box-shadow: 0 0 10px var(--matrix-green);
+  }
+  
+  .status-badge {
+    padding: 0.3rem 0.6rem;
+    border-radius: 3px;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+  }
+  
+  .status-pending {
+    background: rgba(255, 165, 0, 0.2);
+    color: orange;
+  }
+  
+  .status-delivered {
+    background: rgba(0, 255, 0, 0.2);
+    color: var(--matrix-green);
+  }

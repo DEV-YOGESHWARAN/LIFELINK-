@@ -1,0 +1,666 @@
+/* General Reset and Base Styles
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  
+  body {
+    background-color: #f7f9fc;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px;
+    min-height: 100vh;
+  }
+  
+  .container {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 600px;
+  }
+  
+  h1 {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 30px;
+  }
+  
+  section h2 {
+    color: #34495e;
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+  }
+  
+  /* Form Styles */
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  input {
+    padding: 12px 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: 0.3s ease;
+  }
+  
+  input:focus {
+    border-color: #3498db;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+    outline: none;
+  }
+  
+  button {
+    padding: 12px;
+    background-color: #3498db;
+    color: white;
+    font-weight: bold;
+    font-size: 1rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  
+  button:hover {
+    background-color: #2980b9;
+  }
+  
+  .success-message {
+    margin-top: 15px;
+    color: #27ae60;
+    font-weight: 500;
+    text-align: center;
+  } */
+  /* General Reset and Base Styles */
+  :root {
+    --primary: #00f0ff;
+    --secondary: #ff00f0;
+    --dark: #0a0a14;
+    --darker: #05050a;
+    --light: #e0e0ff;
+    --error: #ff3860;
+  }
+  
+  body {
+    background-color: var(--dark);
+    color: var(--light);
+    font-family: 'Roboto', sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+  }
+  
+  .cyber-container {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background-color: var(--darker);
+    border: 1px solid var(--primary);
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.2);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .cyber-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+  }
+  
+  .cyber-header {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+  
+  .cyber-glitch {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    position: relative;
+    text-shadow: 0.05em 0 0 rgba(255, 0, 240, 0.75),
+                -0.05em -0.025em 0 rgba(0, 240, 255, 0.75);
+    animation: glitch 2s infinite alternate;
+  }
+  
+  .cyber-line {
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--primary), transparent);
+    margin: 1rem auto;
+    width: 70%;
+  }
+  
+  .input-group {
+    position: relative;
+    margin-bottom: 2rem;
+  }
+  
+  .cyber-input, .cyber-select {
+    width: 100%;
+    padding: 1rem 0.5rem 0.5rem;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--primary);
+    color: var(--light);
+    font-size: 1rem;
+    outline: none;
+  }
+  
+  .cyber-select {
+    appearance: none;
+    background: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2300f0ff'%3e%3cpath d='M7 10l5 5 5-5z'/%3e%3c/svg%3e") no-repeat;
+    background-position: right 0.5rem center;
+    background-size: 1rem;
+  }
+  
+  .cyber-label {
+    position: absolute;
+    top: 1rem;
+    left: 0.5rem;
+    color: var(--primary);
+    transition: all 0.3s ease;
+    pointer-events: none;
+  }
+  
+  .cyber-input:focus ~ .cyber-label,
+  .cyber-input:valid ~ .cyber-label,
+  .cyber-select:focus ~ .cyber-label,
+  .cyber-select:valid ~ .cyber-label {
+    top: -0.5rem;
+    font-size: 0.8rem;
+    color: var(--secondary);
+  }
+  
+  .cyber-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--secondary);
+    transition: width 0.3s ease;
+  }
+  
+  .cyber-input:focus ~ .cyber-bar,
+  .cyber-select:focus ~ .cyber-bar {
+    width: 100%;
+  }
+  
+  .cyber-button {
+    position: relative;
+    background: transparent;
+    color: var(--primary);
+    border: 1px solid var(--primary);
+    padding: 1rem 2rem;
+    font-family: 'Orbitron', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    margin-top: 1rem;
+    width: 100%;
+  }
+  
+  .cyber-button:hover {
+    background: rgba(0, 240, 255, 0.1);
+    box-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+  }
+  
+  .cyber-button-text {
+    position: relative;
+    z-index: 2;
+  }
+  
+  .cyber-button-lights {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, 
+      transparent, 
+      rgba(0, 240, 255, 0.3), 
+      transparent);
+    animation: scan 2s infinite linear;
+  }
+  
+  .cyber-notification {
+    padding: 1rem;
+    margin: 1rem 0;
+    border: 1px solid var(--primary);
+    text-align: center;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.3s ease;
+  }
+  
+  .cyber-notification.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  .cyber-nav {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+  
+  .cyber-link {
+    color: var(--primary);
+    text-decoration: none;
+    font-family: 'Orbitron', sans-serif;
+    position: relative;
+  }
+  
+  .cyber-link::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--secondary);
+    transition: width 0.3s ease;
+  }
+  
+  .cyber-link:hover::after {
+    width: 100%;
+  }
+  
+  @keyframes glitch {
+    0% { text-shadow: 0.05em 0 0 rgba(255, 0, 240, 0.75), -0.05em -0.025em 0 rgba(0, 240, 255, 0.75); }
+    14% { text-shadow: 0.05em 0 0 rgba(255, 0, 240, 0.75), -0.05em -0.025em 0 rgba(0, 240, 255, 0.75); }
+    15% { text-shadow: -0.05em -0.025em 0 rgba(255, 0, 240, 0.75), 0.025em 0.025em 0 rgba(0, 240, 255, 0.75); }
+    49% { text-shadow: -0.05em -0.025em 0 rgba(255, 0, 240, 0.75), 0.025em 0.025em 0 rgba(0, 240, 255, 0.75); }
+    50% { text-shadow: 0.025em 0.05em 0 rgba(255, 0, 240, 0.75), 0.05em 0 0 rgba(0, 240, 255, 0.75); }
+    99% { text-shadow: 0.025em 0.05em 0 rgba(255, 0, 240, 0.75), 0.05em 0 0 rgba(0, 240, 255, 0.75); }
+    100% { text-shadow: -0.025em 0 0 rgba(255, 0, 240, 0.75), -0.025em -0.025em 0 rgba(0, 240, 255, 0.75); }
+  }
+  
+  @keyframes scan {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+  }  
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap');
+
+:root {
+  --primary: #00f0ff;
+  --secondary: #ff00f0;
+  --dark: #0a0a14;
+  --darker: #05050a;
+  --light: #e0e0ff;
+  --error: #ff3860;
+}
+
+body {
+  background-color: var(--dark);
+  color: var(--light);
+  font-family: 'Orbitron', sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  max-width: 500px;
+  margin: 4rem auto;
+  padding: 2rem;
+  background-color: var(--darker);
+  border: 2px solid var(--primary);
+  border-radius: 16px;
+  box-shadow: 0 0 25px rgba(0, 240, 255, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.container h1 {
+  text-align: center;
+  font-size: 2.5rem;
+  color: var(--primary);
+  margin-bottom: 2rem;
+  text-shadow: 0 0 5px var(--secondary);
+  animation: glitch 2s infinite;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+input[type="text"],
+input[type="number"],
+select[id="donorBlood"]
+{
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid var(--primary);
+  color: var(--light);
+  padding: 1rem 0.5rem;
+  font-size: 1rem;
+  margin-bottom: 2rem;
+  transition: border-color 0.3s;
+}
+
+input[type="text"]::placeholder,
+input[type="number"]::placeholder,
+select[id="donorBlood"] {
+  color: var(--light);
+  opacity: 0.6;
+}
+
+input:focus,select{
+  outline: none;
+  border-bottom-color: var(--secondary);
+}
+
+
+button[type="submit"] {
+  background: transparent;
+  border: 2px solid var(--primary);
+  color: var(--primary);
+  padding: 1rem;
+  font-size: 1rem;
+  text-transform: uppercase;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+button[type="submit"]::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, var(--primary), transparent);
+  animation: scan 2s infinite linear;
+  z-index: 0;
+}
+
+button[type="submit"]:hover {
+  background-color: rgba(0, 240, 255, 0.1);
+  box-shadow: 0 0 10px var(--primary);
+}
+
+button[type="submit"] span {
+  position: relative;
+  z-index: 2;
+}
+
+.success-message {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  text-align: center;
+  border: 1px solid var(--primary);
+  color: var(--light);
+  background-color: var(--darker);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.4s ease;
+}
+
+.success-message.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Animations */
+@keyframes glitch {
+  0%, 100% {
+    text-shadow: 1px 0 var(--secondary), -1px 0 var(--primary);
+  }
+  50% {
+    text-shadow: -2px 0 var(--primary), 2px 0 var(--secondary);
+  }
+}
+
+@keyframes scan {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+body {
+    background: linear-gradient(135deg, #0A0A0A, #1C1C1E); /* Deep space gradient */
+    color: #E0E0E0; /* Light, almost neon text */
+    font-family: 'SF Pro Display', sans-serif; /* A modern, clean sans-serif font */
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; /* Ensure it covers the entire viewport */
+    overflow: hidden; /* To contain any potential glowing effects */
+  }
+  
+  body {
+    background: linear-gradient(135deg, #0A0A0A, #1C1C1E); /* Deep space gradient */
+    color: #E0E0E0; /* Light, almost neon text */
+    font-family: 'SF Pro Display', sans-serif; /* A modern, clean sans-serif font */
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column; /* Stack elements vertically */
+    align-items: center; /* Center horizontally */
+    min-height: 100vh; /* Ensure it covers the entire viewport */
+    overflow: hidden; /* To contain any potential glowing effects */
+  }
+  
+  .container {
+    display: flex;
+    justify-content: space-between; /* Distribute left and right sections */
+    align-items: center; /* Vertically align the content */
+    background-color: rgba(30, 30, 35, 0.85); /* Slightly translucent dark panel */
+    border-radius: 15px;
+    padding: 2em 3em; /* Adjusted padding */
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+    border: 2px solid #333;
+    position: relative;
+    width: 90%; /* Adjust width as needed */
+    max-width: 1200px; /* Maximum width for larger screens */
+    margin-top: 2em; /* Add some top margin */
+  }
+  
+  .container::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    right: -5px;
+    bottom: -5px;
+    background: linear-gradient(45deg, #00FFFF, #FF00FF); /* Electric glow gradient */
+    z-index: -1;
+    border-radius: 18px;
+    opacity: 0.6;
+    filter: blur(10px);
+  }
+  
+  .left {
+    text-align: left; /* Align text to the left */
+  }
+  
+  .left h1 {
+    color: #00FFFF; /* Vibrant cyan for the main title */
+    font-size: 2.8em; /* Slightly smaller for this layout */
+    margin-bottom: 0.4em;
+    letter-spacing: 0.05em;
+    text-shadow: 0 0 10px #00FFFF;
+  }
+  
+  .left .tagline {
+    color: #B0B0B0; /* Softer grey for the tagline */
+    font-size: 1.1em;
+    margin-bottom: 0; /* Remove default paragraph margin */
+  }
+  
+  .right {
+    display: flex;
+    gap: 1.5em; /* Space between the links */
+  }
+  
+  .right a {
+    color: #00FFFF; /* Primary link color: Cyan */
+    text-decoration: none;
+    font-size: 1.1em;
+    padding: 0.8em 1.5em;
+    border: 2px solid #00FFFF; /* Solid cyan border */
+    border-radius: 8px;
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+  }
+  
+  .right a::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, #00FFFF, #FF00FF); /* Electric gradient */
+    opacity: 0;
+    transition: opacity 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    z-index: -1;
+    border-radius: 8px; /* Match the border radius */
+  }
+  
+  .right a:hover {
+    color: #1C1C1E; /* Dark text on hover */
+    border-color: #FF00FF; /* Change border color on hover */
+    box-shadow: 0 0 10px #00FFFF, 0 0 20px #FF00FF; /* Enhanced glow effect on hover */
+  }
+  
+  .right a:hover::before {
+    opacity: 1; /* Fade in the glow on hover */
+  }
+  
+  .right a:active {
+    transform: scale(0.95); /* Slight scale down on click for feedback */
+  }
+  
+  /* Add a futuristic font (you might need to include this in your HTML) */
+  @import url('https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@400;700&display=swap');
+  
+  /* --- Optional: Add some more futuristic elements below the navigation --- */
+  
+  .hero {
+    background: linear-gradient(135deg, rgba(40, 40, 45, 0.7), rgba(25, 25, 30, 0.7));
+    color: #E0E0E0;
+    padding: 4em 2em;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    text-align: center;
+    margin-top: 3em;
+    width: 80%;
+    max-width: 900px;
+  }
+  
+  .hero h2 {
+    color: #00FFFF;
+    font-size: 2.5em;
+    margin-bottom: 0.8em;
+    text-shadow: 0 0 8px #00FFFF;
+  }
+  
+  .hero p {
+    font-size: 1.2em;
+    line-height: 1.6;
+    margin-bottom: 1.5em;
+  }
+  
+  .call-to-action {
+    display: inline-block;
+    background-color: #FF69B4;
+    color: #1C1C1E;
+    padding: 1em 2em;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: background-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    box-shadow: 0 0 10px rgba(255, 105, 180, 0.5);
+  }
+  
+  .call-to-action:hover {
+    background-color: #FF00FF;
+    box-shadow: 0 0 15px #FF00FF;
+  }
+  
+  .features {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 4em;
+    width: 90%;
+    max-width: 1200px;
+    gap: 2em;
+  }
+  
+  .feature-card {
+    background-color: rgba(30, 30, 35, 0.8);
+    color: #B0B0B0;
+    padding: 2em;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+    text-align: center;
+    flex: 1;
+  }
+  
+  .feature-card h3 {
+    color: #00FFFF;
+    margin-bottom: 0.5em;
+    text-shadow: 0 0 5px #00FFFF;
+  }
+  
+  .footer {
+    color: #777;
+    text-align: center;
+    margin-top: 4em;
+    padding: 1em 0;
+    font-size: 0.9em;
+  }
+ 
+  
+  /* Add a futuristic font (you might need to include this in your HTML) */
+  @import url('https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@400;700&display=swap');
+  /*to show the available stock*/
+  .cyber-box {
+    background-color: #0f0f0f;
+    border: 2px solid #00f0ff;
+    border-radius: 12px;
+    box-shadow: 0 0 10px #00f0ff;
+    color: #fff;
+  }
+  
+  .cyber-title {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+    border-bottom: 1px solid #00f0ff;
+    padding-bottom: 0.3rem;
+  }
+  
+  .cyber-list {
+    list-style: none;
+    padding-left: 1rem;
+  }
+  
+  .cyber-list li {
+    padding: 0.4rem 0;
+    border-bottom: 1px solid #1e1e1e;
+    color: #f0f0f0;
+  }
+  

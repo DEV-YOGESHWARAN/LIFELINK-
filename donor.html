@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Register Donor | LIFE♡LINK</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Donor Registration</h1>
+
+    <form id="Donate Blood">
+      <input type="text" id="donorName" placeholder="Full Name" required />
+      <input type="number" id="donorAge" placeholder="Age" required />
+      <select id="donorBlood" required>
+        <option value="" disabled selected>Select Blood Type</option>
+        <option value="A+">A+</option>
+        <option value="A-">A-</option>
+        <option value="B+">B+</option>
+        <option value="B-">B-</option>
+        <option value="AB+">AB+</option>
+        <option value="AB-">AB-</option>
+        <option value="O+">O+</option>
+        <option value="O-">O-</option>
+      </select>
+      <input type="text" id="donorPhone" placeholder="Phone Number" required />
+      <input type="text" id="donorLocation" placeholder="Location" required />
+      <button type="submit"><span>Add Donor</span></button>
+
+    </form>
+
+    <div id="donorSuccess" class="success-message"></div>
+  </div>
+ 
+
+</div>
+  <script type="module" src="donor.js"></script>
+  <script>
+    // Redirect to index.html on page reload
+    window.addEventListener('beforeunload', function() {
+      // Only redirect if the form hasn't been submitted
+      if (!sessionStorage.getItem('formSubmitted')) {
+        window.location.href = 'index.html';
+      }
+    });
+  
+    // Clear the flag when properly navigating away
+    window.addEventListener('unload', function() {
+      sessionStorage.removeItem('formSubmitted');
+    });
+  </script>
+    <div class="cyber-nav">
+      <a href="index.html" class="cyber-link">Home page</a>
+     <a href="request.html" class="cyber-link">Request Blood</a>
+     <a href="inventory.html" class="cyber-link">Dashboard</a>
+    </div>
+</body>
+</html>

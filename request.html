@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Blood Request | LIFE♡LINK</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400&display=swap">
+  <link rel="stylesheet" href="req.css" />
+</head>
+<body>
+    <div class="registration-container">
+        <div class="form-header">
+          <h1>Blood Request</h1>
+        </div>
+        
+        <form id="requestForm">
+          <div class="form-group">
+            <label for="requesterName" class="form-label">Full Name</label>
+            <input type="text" id="requesterName" class="form-input" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="requestBloodType" class="form-label">Select Blood Type</label>
+            <select id="requestBloodType" class="form-select" required>
+              <option value="" disabled selected>Select blood type</option>
+              <option value="A+">A+</option>
+              <option value="A-">A-</option>
+              <option value="B+">B+</option>
+              <option value="B-">B-</option>
+              <option value="AB+">AB+</option>
+              <option value="AB-">AB-</option>
+              <option value="O+">O+</option>
+              <option value="O-">O-</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label for="requestQuantity" class="form-label">Quantity (Units)</label>
+            <input type="number" id="requestQuantity" class="form-input" min="1" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="requestHospital" class="form-label">Hospital/Location</label>
+            <input type="text" id="requestHospital" class="form-input" required>
+          </div>
+          
+          <button type="submit" class="submit-btn">SUBMIT REQUEST</button>
+        </form>
+      </div>
+      <div id="availableDonorsContainer" style="display: none;">
+        <h3>Available Donors</h3>
+        <ul id="availableDonorList" class="donor-list"></ul>
+      </div>
+
+      <div class="cyber-nav">
+        <a href="index.html" class="cyber-link">Home page</a>
+       <a href="donor.html" class="cyber-link">Donate Blood</a>
+       <a href="inventory.html" class="cyber-link">Dashboard</a>
+      </div>
+    </div>
+  <script type="module" src="request.js"></script>
+</body>
+</html>
